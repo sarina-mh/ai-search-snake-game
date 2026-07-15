@@ -10,7 +10,7 @@ Each state tracks the snake's body, the remaining apples, and the path taken to 
 
 - **BFS** and **DFS** (iterative, with explicit frontier/explored sets)
 - **IDS** (iterative deepening, built on a dedicated depth-limited search rather than reusing DFS, since DLS needs different pruning)
-- **A\*** and **Weighted A\*** using a custom heuristic that combines toroidal Manhattan distance to the nearest apple with a minimum-spanning-tree estimate (via Prim's algorithm) over the remaining apples, extended to account for portal shortcuts
+- **A\*** and **Weighted A\*** using three custom heuristics (`toroidal_mst`, `portal_mst`, `head_mst`) that combine toroidal distance to the nearest apple with a minimum-spanning-tree estimate (via Prim's algorithm) over the remaining apples, one of which also accounts for portal shortcuts
 
 The write-up in the notebook also works through the state design rationale, admissibility vs. consistency for tree vs. graph search, and a comparison table of optimality/completeness/time/memory across all five algorithms.
 
