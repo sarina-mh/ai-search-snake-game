@@ -1,10 +1,10 @@
-# AI Search Snake Game — Portals Edition
+# AI Search Snake Game: Portals Edition
 
 Uninformed and informed search algorithms (BFS, DFS, IDS, A*, Weighted A*) implemented from scratch to autonomously solve a grid-based Snake game with teleport portals, played out through a live browser GUI.
 
 ## Overview
 
-This project models Snake — extended with wraparound movement and paired teleport portals — as a search problem over game states, then compares how five classic search strategies perform at finding a path that collects every apple on the board. It was built for an Artificial Intelligence course assignment on search algorithms.
+This project models Snake, extended with wraparound movement and paired teleport portals, as a search problem over game states, then compares how five classic search strategies perform at finding a path that collects every apple on the board. It was built for an Artificial Intelligence course assignment on search algorithms.
 
 Each state tracks the snake's body, the remaining apples, and the path taken to reach it. A move expands the state by simulating the next head position (including toroidal wraparound and portal teleportation) and checking for wall or self-collisions. On top of that graph, the project implements:
 
@@ -43,7 +43,7 @@ The solver's output plays back move-by-move in a browser UI (served locally over
 ```bash
 git clone https://github.com/sarina-mh/ai-search-snake-game.git
 cd ai-search-snake-game
-pip install websockets jupyter
+pip install -r requirements.txt
 ```
 
 ## Usage
@@ -53,13 +53,16 @@ pip install websockets jupyter
    jupyter notebook snake_search_algorithms.ipynb
    ```
 2. Run all cells in order. The final cell starts a local WebSocket server and opens `index.html` in your browser.
-3. In the browser UI, pick a map, an algorithm (BFS / DFS / IDS / A* / Weighted A*), and — for A* variants — a heuristic and weight.
+3. In the browser UI, pick a map, an algorithm (BFS / DFS / IDS / A* / Weighted A*), and, for A* variants, a heuristic and weight.
 4. Watch the snake execute the returned solution, and compare execution time / nodes visited across algorithms and maps.
 
 ## Project Structure
 
 ```
 ai-search-snake-game/
+├── README.md
+├── LICENSE
+├── requirements.txt
 ├── snake_search_algorithms.ipynb   # state design, algorithms, heuristics, write-up
 ├── game.py                         # Map/Snake/Game engine (parsing, moves, collisions)
 ├── index.html                      # browser GUI
@@ -72,9 +75,13 @@ ai-search-snake-game/
 
 - BFS and IDS are guaranteed optimal but expand far more nodes than A* on larger maps, since they ignore the remaining-apple distance entirely.
 - DFS is fast but not optimal and can miss the goal entirely within the time limit on maps with large open regions.
-- The toroidal MST heuristic is not admissible in general (finishing one apple can "pay off" the distance to another), but in practice it sharply cuts nodes visited for A* at a small, bounded cost to optimality — a tradeoff made explicit by comparing plain A* against Weighted A* across maps.
+- The toroidal MST heuristic is not admissible in general (finishing one apple can "pay off" the distance to another). In practice it sharply cuts nodes visited for A* at a small, bounded cost to optimality, a tradeoff made explicit by comparing plain A* against Weighted A* across maps.
 - Portal-aware distance (checking whether routing through a portal pair shortens the estimate) mattered most on maps where portals sit between the snake and clustered apples.
+
+## Author
+
+Sarina Mahmoudi. [github.com/sarina-mh](https://github.com/sarina-mh)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
